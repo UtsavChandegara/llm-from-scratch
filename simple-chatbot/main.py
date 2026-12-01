@@ -1,5 +1,7 @@
 import re
 import random
+import time
+
 
 greeting = [
     "hello",
@@ -45,6 +47,55 @@ def get_random_continuation():
         "How does that make you feel?"
     ]
     return random.choice(response)
+    
 
-print(get_simple_chat_response("I am happy"))
+def stream_response(response):
+    words = response.split()
+    for word in words:
+        yield word
+        time.sleep(0.2)
 
+"""
+1.
+def stream_response(response):
+    words = response.split()
+    print("Chatbot:", end=" ", flush=True)
+    for word in words:
+        print(word, end=" ", flush=True)
+        time.sleep(0.2)
+    print()
+
+"""
+def stream_chat_events(response):
+    yield("start","")
+
+    for word in stream_response(response):
+        yield("word",word)
+    print()
+
+    yield("done","")
+
+
+print("Welcome. Chatbot started! Type 'quit' or 'exit' to stop.\n")
+
+while True:
+    get_input = input("You :")
+
+    if get_input.lower().strip() in ('exit', 'quit'):
+        print("Chatbot : Goodbye.")
+        break
+
+    else:
+        response = get_simple_chat_response(get_input)
+        for event, data in stream_chat_events(response):
+            if event == 'start':
+                print("chatbot :", end=" ", flush=True)
+            elif event == 'word':
+                print(data, end=" ", flush=True)
+            elif event == 'done':
+                print()
+
+        """
+        1.
+        stream_response(response)
+        """
