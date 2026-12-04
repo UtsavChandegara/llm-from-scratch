@@ -1,10 +1,23 @@
+from pathlib import Path
 from fastapi import FastAPI
-from fastapi.responses import StreamingResponse
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel
 from main import get_simple_chat_response
 from main import stream_chat_events
 
 app = FastAPI()
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+@app.get("/")
+def home():
+    return FileResponse(Path(__file__).parent / "index.html")
 
 @app.get("/health")
 def status():

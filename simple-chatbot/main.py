@@ -71,31 +71,31 @@ def stream_chat_events(response):
 
     for word in stream_response(response):
         yield("word",word)
-    print()
 
     yield("done","")
 
 
-print("Welcome. Chatbot started! Type 'quit' or 'exit' to stop.\n")
+if __name__ == "__main__":
+    print("Welcome. Chatbot started! Type 'quit' or 'exit' to stop.\n")
 
-while True:
-    get_input = input("You :")
+    while True:
+        get_input = input("You :")
 
-    if get_input.lower().strip() in ('exit', 'quit'):
-        print("Chatbot : Goodbye.")
-        break
+        if get_input.lower().strip() in ('exit', 'quit'):
+            print("Chatbot : Goodbye.")
+            break
 
-    else:
-        response = get_simple_chat_response(get_input)
-        for event, data in stream_chat_events(response):
-            if event == 'start':
-                print("chatbot :", end=" ", flush=True)
-            elif event == 'word':
-                print(data, end=" ", flush=True)
-            elif event == 'done':
-                print()
+        else:
+            response = get_simple_chat_response(get_input)
+            for event, data in stream_chat_events(response):
+                if event == 'start':
+                    print("chatbot :", end=" ", flush=True)
+                elif event == 'word':
+                    print(data, end=" ", flush=True)
+                elif event == 'done':
+                    print()
 
-        """
-        1.
-        stream_response(response)
-        """
+            """
+            1.
+            stream_response(response)
+            """
